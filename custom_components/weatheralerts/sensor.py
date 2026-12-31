@@ -369,7 +369,7 @@ class WeatherAlertsCoordinator(DataUpdateCoordinator):
                 "response": props.get("response", "null"),
                 "sent": props.get("sent", "null"),
                 "severity": props.get("severity", "null"),
-                "title": props.get("headline", "null").split(" by ")[0],
+                "title": (props.get("headline") or "null").split(" by ")[0],
                 "urgency": props.get("urgency", "null"),
                 "NWSheadline": nws_headline,
                 "NWSheadlines": nws_headlines if isinstance(nws_headlines, list) and nws_headlines else ["null"],
